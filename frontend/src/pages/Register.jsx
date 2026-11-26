@@ -148,21 +148,7 @@ function Register() {
           {loading ? "Sending OTP..." : "Register"}
         </button>
 
-        <div className="auth-divider">
-          <span>or</span>
-        </div>
-
-        <div className="google-btn-wrapper">
-          <GoogleAuthButton onSuccess={handleGoogleSuccess} onError={handleGoogleError} />
-        </div>
-
-        <div className="google-btn-wrapper">
-          <GithubAuthButton />
-        </div>
-
-        <p className="auth-switch">
-          Already have an account? <Link to="/login">Login</Link>
-        </p>
+        
       </form>
     </div>
   );

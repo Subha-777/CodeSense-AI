@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import { generateReviewPDF } from "../utils/pdfGenerator";
-import InteractiveTerminal from "./InteractiveTerminal";  
+import InteractiveTerminal from "./InteractiveTerminal";
+import { generateOptimizedPDF } from "../utils/optimizedPdfGenerator";
 import "./ReviewPanel.css";
 
 // Extract overall score from review text
@@ -211,6 +212,12 @@ function ReviewPanel({ review, loading, code, language, runId, token, onRunFinis
   const sections = review ? extractSections(review) : {};
   const hasScores = Object.keys(scores).length > 0;
 
+  const downloadOptimizedPDF = () => {
+  const match = sections.optimized?.match(/```[\w]*\n([\s\S]*?)```/);
+  const optimizedCode = match ? match[1].trim() : sections.optimized;
+  generateOptimizedPDF({ optimizedCode, language });
+};
+
   const copyOptimizedCode = () => {
     const codeBlockMatch = sections.optimized?.match(/```[\w]*\n([\s\S]*?)```/);
     const cleanCode = codeBlockMatch ? codeBlockMatch[1].trim() : sections.optimized;
@@ -322,20 +329,39 @@ function ReviewPanel({ review, loading, code, language, runId, token, onRunFinis
               )}
 
               {activeTab === "optimized" && (
-                sections.optimized ? (
-                  <div className="review-section">
-                    <div className="section-heading-row">
-                      <h3 className="section-heading">🚀 Optimized Code</h3>
-                      <button className="section-copy-btn" onClick={copyOptimizedCode}>
-                        {copiedOptimized ? "✅ Copied!" : "📋 Copy"}
-                      </button>
-                    </div>
-                    <div className="section-content"><ReactMarkdown>{sections.optimized}</ReactMarkdown></div>
-                  </div>
-                ) : (
-                  <p className="tab-empty-hint">{review ? "No optimized code for this review mode." : "Run a review first."}</p>
-                )
-              )}
+  sections.optimized ? (
+    <div className="review-section">
+      <div className="section-heading-row">
+        <h3 className="section-heading">🚀 Optimized Code</h3>
+        <button className="section-copy-btn" onClick={copyOptimizedCode}>
+          {copiedOptimized ? "✅ Copied!" : "📋 Copy"}
+        </button>
+      </div>
+
+      <div className="optimized-code-wrap">
+        <button
+          className="optimized-pdf-btn"
+          title="Download optimized code as PDF"
+          aria-label="Download optimized code as PDF"
+          onClick={downloadOptimizedPDF}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <path d="M12 12v6" />
+            <path d="m9 15 3 3 3-3" />
+          </svg>
+        </button>
+        <div className="section-content">
+          <ReactMarkdown>{sections.optimized}</ReactMarkdown>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <p className="tab-empty-hint">{review ? "No optimized code for this review mode." : "Run a review first."}</p>
+  )
+)}
 
               {activeTab === "details" && (
                 <div className="collapsible-sections">

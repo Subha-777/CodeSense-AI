@@ -520,6 +520,44 @@
 .section-copy-btn:hover {
   background: #262633;
 }
+.optimized-code-wrap {
+  position: relative;
+}
+
+.optimized-pdf-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #1e1e2a;
+  color: #ccc;
+  border: 1px solid #333;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.optimized-pdf-btn:hover {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+/* keep code text clear of the icon */
+.optimized-code-wrap .section-content pre {
+  padding-right: 48px;
+}
+
+.light .optimized-pdf-btn {
+  background: #fff;
+  color: #333;
+  border-color: #c3cfe2;
+}
 
 /* Responsive: tablet (641px - 1024px) */
 @media (max-width: 1024px) and (min-width: 641px) {

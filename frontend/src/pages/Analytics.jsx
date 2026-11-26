@@ -81,11 +81,11 @@ function Analytics() {
               <span className="stat-label">Languages Used</span>
             </div>
             <div className="stat-card streak-card">
-              <span className="stat-value streak-value">
-                🔥 {data.streak || 0}
-              </span>
-              <span className="stat-label">Day Streak</span>
-            </div>
+  <span className="stat-value streak-value">
+    📝 {data.weeklyActivity?.[data.weeklyActivity.length - 1]?.count || 0}
+  </span>
+  <span className="stat-label">Today Reviews</span>
+</div>
           </div>
           {/* Weekly Activity */}
           <div className="weekly-activity-card">
